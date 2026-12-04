@@ -222,6 +222,29 @@ describe('ingestHealthDataFromIssue', () => {
     expect(commentsPosted[0]).toContain('✅');
   });
 
+  it.each([
+    ['step_count', 'count', 'stepCount.json', 5474.53],
+    ['walking_speed', 'km/hr', 'walkingSpeed.json', 3.83],
+    ['walking_step_length', 'cm', 'walkingStepLength.json', 67.24],
+  ] as const)('stores %s readings from successive exports', async (name, units, file, qty) => {
+    const path = `./test-vault/healthkit/${file}`;
+    const first = { date: '2026-12-04 00:00:00 +0000', qty, source: 'Phone' };
+    const next = { ...first, date: '2026-12-05 00:00:00 +0000' };
+    for (const data of [[first], [next, first]]) {
+      const body = JSON.stringify({ data: { metrics: [{ name, units, data }] } });
+      const result = await ingestHealthDataFromIssue(
+        { title: 'HealthDataExport', body },
+        mockWriter,
+        mockReader,
+        mockCommenter,
+        './test-vault/healthkit'
+      );
+      expect(result.success).toBe(true);
+      readFiles.set(path, writtenFiles.get(path)!);
+    }
+    expect(JSON.parse(writtenFiles.get(path)!)).toEqual({ metrics: [first, next] });
+  });
+
   it('should not save issue creation timestamp in data', async () => {
     const issueWithTimestamp: HealthDataIssue = {
       ...sampleHealthDataIssue,

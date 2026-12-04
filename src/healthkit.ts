@@ -75,12 +75,33 @@ const RestingHeartRateMetricSchema = z.object({
   data: z.array(RestingHeartRateDataSchema),
 });
 
+const WalkingDataSchema = z.looseObject({
+  date: z.string(),
+  qty: z.number().nonnegative(),
+  source: z.string().optional(),
+});
+
 const HealthMetricSchema = z.discriminatedUnion('name', [
   HeartRateMetricSchema,
   HeartRateVariabilityMetricSchema,
   SleepAnalysisMetricSchema,
   BodyTemperatureMetricSchema,
   RestingHeartRateMetricSchema,
+  z.object({
+    name: z.literal('step_count'),
+    units: z.literal('count'),
+    data: z.array(WalkingDataSchema),
+  }),
+  z.object({
+    name: z.literal('walking_speed'),
+    units: z.literal('km/hr'),
+    data: z.array(WalkingDataSchema),
+  }),
+  z.object({
+    name: z.literal('walking_step_length'),
+    units: z.literal('cm'),
+    data: z.array(WalkingDataSchema),
+  }),
 ]);
 
 // Lenient schema that allows unknown metrics to pass through
@@ -149,6 +170,9 @@ const METRIC_TO_FILE_MAP: Record<string, string> = {
   body_temperature: 'bodySurfaceTemp.json',
   sleep_analysis: 'sleep.json',
   resting_heart_rate: 'restingHeartRate.json',
+  step_count: 'stepCount.json',
+  walking_speed: 'walkingSpeed.json',
+  walking_step_length: 'walkingStepLength.json',
 };
 
 const EXPECTED_ISSUE_TITLE = 'HealthDataExport';
@@ -283,6 +307,9 @@ const METRIC_TO_DATA_SCHEMA: Record<string, z.ZodObject<any> | z.ZodLazy<any>> =
     sleep_analysis: SleepAnalysisDataSchema,
     body_temperature: BodyTemperatureDataSchema,
     resting_heart_rate: RestingHeartRateDataSchema,
+    step_count: WalkingDataSchema,
+    walking_speed: WalkingDataSchema,
+    walking_step_length: WalkingDataSchema,
   };
 
 /**
