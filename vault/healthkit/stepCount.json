@@ -1,0 +1,39 @@
+{
+  "metrics": [
+    {
+      "date": "2026-11-30 00:00:00 +0000",
+      "qty": 5614.297161936561,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-01 00:00:00 +0000",
+      "qty": 12047.01001669449,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-02 00:00:00 +0000",
+      "qty": 8768.136894824707,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-03 00:00:00 +0000",
+      "qty": 5149.504173622705,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-04 00:00:00 +0000",
+      "qty": 5119.584307178631,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-05 00:00:00 +0000",
+      "qty": 7959.005008347246,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-06 00:00:00 +0000",
+      "qty": 25,
+      "source": "Shivek’s iPhone|Zepp"
+    }
+  ]
+}
