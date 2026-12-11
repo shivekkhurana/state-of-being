@@ -32,7 +32,27 @@
     },
     {
       "date": "2026-12-06 00:00:00 +0000",
-      "qty": 25,
+      "qty": 5062.69449081803,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-07 00:00:00 +0000",
+      "qty": 5620.494156928214,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-08 00:00:00 +0000",
+      "qty": 4580.507512520868,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-09 00:00:00 +0000",
+      "qty": 10828.273789649415,
+      "source": "Shivek’s iPhone|Zepp"
+    },
+    {
+      "date": "2026-12-10 00:00:00 +0000",
+      "qty": 6227.988313856427,
       "source": "Shivek’s iPhone|Zepp"
     }
   ]
