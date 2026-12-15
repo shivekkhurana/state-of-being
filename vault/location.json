@@ -263,5 +263,10 @@
     "date": "2026-12-15",
     "city": "Sobralinho",
     "country": "Portugal"
+  },
+  {
+    "date": "2026-12-15",
+    "city": "",
+    "country": ""
   }
 ]
